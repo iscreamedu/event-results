@@ -55,7 +55,13 @@ button,input,select,textarea{font:inherit;color:inherit}
 .ci.go:hover{filter:brightness(.96)}
 .ci.go:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 
-.left .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.left .ystep{display:flex;align-items:center;justify-content:space-between;gap:6px;height:42px;padding:0 6px 0 12px;border:1px solid var(--line);border-radius:10px;background:var(--box);min-width:112px;cursor:default;font-size:16px;flex:none}
+.ystep:focus-visible,.ystep:focus-within{outline:0;border-color:var(--acc)}
+.ystep .yb{display:flex;flex-direction:column;gap:2px}
+.ystep .yb button{display:grid;place-items:center;width:24px;height:16px;padding:0;border:0;border-radius:5px;background:light-dark(#ECEEF3,#2A3060);color:var(--note);cursor:pointer}
+.ystep .yb button:hover{background:var(--acc);color:#fff}
+.fixnote{font-size:12.5px;color:var(--note);padding:9px 12px;border-radius:10px;background:light-dark(#F1F2F6,#2A3060)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .seg button{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 12px;border:1px solid light-dark(#D5D9E3,#4A5290);border-radius:12px;background:var(--box);cursor:pointer;text-align:left;transition:border-color .15s,background .15s}
 .seg button::before{content:"";flex:none;width:18px;height:18px;border-radius:50%;border:2px solid light-dark(#B5BBCB,#6A72B0);box-sizing:border-box;background:var(--box);transition:border-color .15s,box-shadow .15s,background .15s}
 .seg button .sx{display:flex;flex-direction:column;gap:1px;line-height:1.3}
@@ -213,7 +219,7 @@ details summary{cursor:pointer;font-size:12px;color:var(--note)}
       <button class="allclose" id="allClose" type="button"><svg class="i" viewBox="0 0 24 24" style="width:13px;height:13px"><path d="m7 20 5-5 5 5M7 4l5 5 5-5"/></svg><span>모든 패널 닫기</span></button>
 
       <section class="panel">
-        <h2 class="ph2"><svg class="i chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg><svg class="i" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2a10 10 0 0 0 0 20c.9 0 1.7-.8 1.7-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.8-1.7 1.7-1.7h2A5.6 5.6 0 0 0 22 11c0-5-4.5-9-10-9z"/></svg>컬러 테마</h2>
+        <h2 class="ph2"><svg class="i chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg><svg class="i" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2a10 10 0 0 0 0 20c.9 0 1.7-.8 1.7-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.8-1.7 1.7-1.7h2A5.6 5.6 0 0 0 22 11c0-5-4.5-9-10-9z"/></svg>컬러 테마<span class="tip" tabindex="0" role="note" aria-label="이벤트의 분위기·컬러와 유사한 컬러로 지정" data-tip="이벤트의 분위기·컬러와 유사한 컬러로 지정">?</span></h2>
         <div class="sw" id="themes"></div>
       </section>
 
@@ -236,7 +242,7 @@ details summary{cursor:pointer;font-size:12px;color:var(--note)}
       <section class="panel">
         <h2 class="ph2"><svg class="i chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>하단 발송일</h2>
         <div class="f"><label for="fLabel">라벨</label><input id="fLabel" type="text"></div>
-        <div class="f"><label for="fMon">날짜</label><div class="dsel"><select id="fYear" aria-label="연도"></select><select id="fMon" aria-label="월"></select><select id="fDay" aria-label="일"></select><span class="wk" id="fWk"></span></div></div>
+        <div class="f"><label for="fMon">날짜</label><div class="dsel"><div class="ystep" id="fYear" role="spinbutton" tabindex="0" aria-label="연도"><span class="yv" id="fYearV"></span><span class="yb"><button type="button" id="yUp" tabindex="-1" aria-label="연도 올리기"><svg width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 5l4-4 4 4"/></svg></button><button type="button" id="yDn" tabindex="-1" aria-label="연도 내리기"><svg width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l4 4 4-4"/></svg></button></span></div><select id="fMon" aria-label="월"></select><select id="fDay" aria-label="일"></select><span class="wk" id="fWk"></span></div></div>
         <div class="f"><label for="fNote">안내 문구</label><input id="fNote" type="text"></div>
       </section>
 
@@ -366,7 +372,7 @@ async function drawPage(cv,preview){
   const t=THEMES.find(x=>x.id===S.theme)||THEMES[0];
   await fontsReady();
   const [top,stars,trophy]=await Promise.all([loadImg(S.top),loadImg(svgUrl(STARS_SVG(t.accent))),loadImg(svgUrl(TROPHY.replace(/currentColor/g,t.accent)))]);
-  const pimgs=await Promise.all(S.prizes.map(p=>loadImg(p.img)));
+  const pimgs=await Promise.all(S.prizes.map(p=>loadImg(p.kind==='all'?CONE:p.img)));
   _hits=[];const reg={};const rg=(id,x,y,w,h)=>{reg[id]={x,y,w,h}};
   let lines=evLines(),ex=false;
   if(!lines.length&&preview){lines=EX_LINES;ex=true}
@@ -542,7 +548,7 @@ function renderPrizes(){
     <div class="row"><div class="f"><label for="pn${i}">상 이름</label><input id="pn${i}" data-k="name" data-i="${i}" value="${esc(p.name)}" placeholder="내용을 입력하세요."></div>
     <div class="f"><label for="pl${i}">라벨</label><input id="pl${i}" data-k="label" data-i="${i}" value="${esc(p.label)}" placeholder="${p.kind==='all'?'내용을 입력하세요.':'비우면 '+p.winners.length+'명으로 표시'}"></div></div>
     <div class="f"><label for="pp${i}">상품명</label><input id="pp${i}" data-k="product" data-i="${i}" value="${esc(p.product)}" placeholder="내용을 입력하세요."></div>
-    <div class="f"><label for="pi${i}" class="flab">상품 이미지</label><div class="dzw"><label class="dz${p.img?' has':''}" for="pi${i}" style="${p.img?`background-image:url('${p.img}')`:''}"><span class="dzt"><b>이미지 파일 선택</b></span></label><input type="file" id="pi${i}" accept="image/*" data-img="${i}">${p.img?`<button class="dzdel" type="button" data-act="imgdel" data-i="${i}" aria-label="상품 이미지 삭제">삭제</button>`:''}</div></div>
+    ${p.kind==='all'?`<div class="f"><span class="flab">상품 이미지</span><div class="fixnote">콘 이미지가 고정으로 들어가요.</div></div>`:`<div class="f"><label for="pi${i}" class="flab">상품 이미지</label><div class="dzw"><label class="dz${p.img?' has':''}" for="pi${i}" style="${p.img?`background-image:url('${p.img}')`:''}"><span class="dzt"><b>이미지 파일 선택</b></span></label><input type="file" id="pi${i}" accept="image/*" data-img="${i}">${p.img?`<button class="dzdel" type="button" data-act="imgdel" data-i="${i}" aria-label="상품 이미지 삭제">삭제</button>`:''}</div></div>`}
     ${p.kind==='all'?'':`<details${p.open?' open':''} data-i="${i}"><summary>명단 확인·수정</summary><div class="f" style="margin-top:6px"><textarea data-list="${i}" aria-label="${esc(p.name)} 명단">${esc(p.winners.map(w=>w.n+', '+w.id).join('\n'))}</textarea></div></details>`}</div>`;
   }).join('');
 }
@@ -567,6 +573,7 @@ function runCheck(){
   S.prizes.forEach(p=>{const nm=label(p),i=idx(p);
     if(p.kind==='group'){if(!p.name)add('err','분류 제목이 비어 있습니다.','gn'+i);return}
     if(!p.name)add('err',`${nm}: 상 이름이 비어 있습니다.`,'pn'+i);
+    if(p.kind==='all'){if(!p.product)add('err',`${nm}: 상품명이 비어 있습니다.`,'pp'+i);return}
     if(!p.product&&!p.img)add('err',`${nm}: 상품명과 상품 이미지가 비어 있습니다.`,'pp'+i);
     else if(!p.product)add('err',`${nm}: 상품명이 비어 있습니다.`,'pp'+i);
     else if(!p.img)add('warn',`${nm}: 상품 이미지가 없습니다.`,'pimg'+i);
@@ -654,15 +661,16 @@ function syncDate(){
   const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(S.fDate||'');
   if(m){dYr=+m[1];dMo=+m[2];dDa=+m[3]}
   if(dMo&&dDa){const dim=new Date(dYr,dMo,0).getDate();dDa=Math.min(dDa,dim);S.fDate=`${dYr}-${pad(dMo)}-${pad(dDa)}`}else S.fDate='';
-  const yrs=[...new Set([...Array.from({length:6},(_,i)=>CUR_YEAR+i),dYr])].sort();
-  $('fYear').innerHTML=yrs.map(y=>`<option value="${y}"${y===dYr?' selected':''}>${y}년</option>`).join('');
+  $('fYearV').textContent=dYr+'년';$('fYear').setAttribute('aria-valuenow',dYr);
   $('fMon').innerHTML=`<option value="" disabled hidden${dMo?'':' selected'}>월</option>`+Array.from({length:12},(_,i)=>`<option value="${i+1}"${i+1===dMo?' selected':''}>${i+1}월</option>`).join('');
   const dim=dMo?new Date(dYr,dMo,0).getDate():31;
   $('fDay').innerHTML=`<option value="" disabled hidden${dDa?'':' selected'}>일</option>`+Array.from({length:dim},(_,i)=>`<option value="${i+1}"${i+1===dDa?' selected':''}>${i+1}일</option>`).join('');
   $('fWk').textContent=S.fDate?'('+'일월화수목금토'[new Date(dYr,dMo-1,dDa).getDay()]+')':'';
 }
-function onDate(){dYr=+$('fYear').value||CUR_YEAR;dMo=+$('fMon').value||0;dDa=+$('fDay').value||0;S.fDate='';syncDate();render(false)}
-$('fYear').addEventListener('change',onDate);
+function stepYear(d){dYr=Math.min(2100,Math.max(2000,dYr+d));onDate()}
+function onDate(){dMo=+$('fMon').value||0;dDa=+$('fDay').value||0;S.fDate='';syncDate();render(false)}
+$('yUp').addEventListener('click',()=>{stepYear(1);$('fYear').focus()});$('yDn').addEventListener('click',()=>{stepYear(-1);$('fYear').focus()});
+$('fYear').addEventListener('keydown',e=>{if(e.key==='ArrowUp'){e.preventDefault();stepYear(1)}else if(e.key==='ArrowDown'){e.preventDefault();stepYear(-1)}});
 $('fMon').addEventListener('change',onDate);
 $('fDay').addEventListener('change',onDate);
 $('themes').addEventListener('click',e=>{const b=e.target.closest('[data-theme-id]');if(!b)return;S.theme=b.dataset.themeId;render()});
